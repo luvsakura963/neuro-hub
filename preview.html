@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Sara's Nervous System Adventure - Deluxe</title>
+<style>
+body{font-family:Trebuchet MS;background:#0f172a;color:white;margin:0}
+header{background:#1e293b;padding:20px;text-align:center}
+.container{max-width:1100px;margin:auto;padding:20px}
+.card{background:#1e293b;border-radius:12px;padding:20px;margin:15px 0}
+.locked{opacity:.45}
+button{padding:10px 16px;border:none;border-radius:8px;cursor:pointer}
+.levelbtn{width:100%;text-align:left;font-size:18px}
+.quest{display:none}
+.success{color:#4ade80}
+#story{font-size:18px}
+.progress{height:22px;background:#334155;border-radius:10px}
+.bar{height:22px;background:#22c55e;width:0%;border-radius:10px}
+</style>
+<script>
+let nep=0;
+let unlocked=1;
+
+function update(){
+ document.getElementById("nep").innerText=nep;
+ document.getElementById("bar").style.width=Math.min((nep/1840)*100,100)+"%";
+}
+
+function openLevel(n){
+ if(n>unlocked){alert("Level locked!"); return;}
+ document.querySelectorAll(".quest").forEach(x=>x.style.display="none");
+ document.getElementById("L"+n).style.display="block";
+}
+
+function answer(correct,next){
+ if(correct){
+   nep+=100;
+   if(next>unlocked) unlocked=next;
+   alert("Correct! +100 NEP");
+ }else{
+   alert("Not quite. Try again.");
+ }
+ update();
+}
+
+window.onload=update;
+</script>
+</head>
+<body>
+<header>
+<h1>🧠 Sara's Nervous System Adventure</h1>
+<p>Complete all 6 worlds and escape through the Neural Exit</p>
+<p>NEP: <span id="nep">0</span> / 1840</p>
+<div class="progress"><div class="bar" id="bar"></div></div>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>World Map</h2>
+<button class="levelbtn" onclick="openLevel(1)">🗺️ Level 1 – Architecture Zone</button><br><br>
+<button class="levelbtn" onclick="openLevel(2)">🔬 Level 2 – Cell District</button><br><br>
+<button class="levelbtn" onclick="openLevel(3)">⚡ Level 3 – Signal Lab</button><br><br>
+<button class="levelbtn" onclick="openLevel(4)">🧪 Level 4 – Physiology Engine</button><br><br>
+<button class="levelbtn" onclick="openLevel(5)">🏥 Level 5 – Disease Ward</button><br><br>
+<button class="levelbtn" onclick="openLevel(6)">💊 Level 6 – Treatment Vault</button>
+</div>
+
+<div id="L1" class="card quest">
+<h2>Level 1: Architecture Zone</h2>
+<p>Sara appears between CNS and PNS. Route the pain signal.</p>
+<button onclick="answer(true,2)">PNS → Afferent → CNS</button>
+<button onclick="answer(false,2)">CNS → Efferent</button>
+<h3>Knowledge Unlocked</h3>
+<p>CNS, PNS, Somatic, Autonomic, Sympathetic, Parasympathetic, Homeostasis, Ectoderm.</p>
+</div>
+
+<div id="L2" class="card quest">
+<h2>Level 2: Cell District</h2>
+<p>A breach threatens the Blood Brain Barrier. Which cell saves the brain?</p>
+<button onclick="answer(true,3)">Astrocyte</button>
+<button onclick="answer(false,3)">Schwann Cell</button>
+<button onclick="answer(false,3)">Microglia</button>
+<p>Explore neuron parts: dendrites, soma, Nissl bodies, axons, myelin, nodes of Ranvier.</p>
+</div>
+
+<div id="L3" class="card quest">
+<h2>Level 3: Signal Lab</h2>
+<p>Generate your first Action Potential.</p>
+<p>What ion rushes in during depolarization?</p>
+<button onclick="answer(true,4)">Na+</button>
+<button onclick="answer(false,4)">Cl-</button>
+<button onclick="answer(false,4)">K+</button>
+<p>Learn resting potential, Na/K pump (3 out : 2 in), myelination, saltatory conduction, EPSP/IPSP and synapses.</p>
+</div>
+
+<div id="L4" class="card quest">
+<h2>Level 4: Physiology Engine</h2>
+<p>The neurotransmitter factory is malfunctioning.</p>
+<p>Which neurotransmitter deficiency causes Parkinson's Disease?</p>
+<button onclick="answer(true,5)">Dopamine</button>
+<button onclick="answer(false,5)">GABA</button>
+<button onclick="answer(false,5)">Acetylcholine</button>
+<p>Discover ACh, glutamate, GABA, serotonin, glycine, catecholamines, NO, CO, endorphins, enkephalins and reflex arcs.</p>
+</div>
+
+<div id="L5" class="card quest">
+<h2>Level 5: Disease Ward</h2>
+<p>Neurons are firing uncontrollably.</p>
+<p>Which imbalance drives seizures?</p>
+<button onclick="answer(true,6)">High glutamate + low GABA</button>
+<button onclick="answer(false,6)">Low dopamine</button>
+<button onclick="answer(false,6)">Low serotonin</button>
+<p>Investigate Alzheimer's, Parkinson's, MG, ALS, SCI, DMD, SMA and Epilepsy.</p>
+<p>Special Quest: Sara studies the gut-brain axis and medicinal plants (Valerian, Mint, Basil).</p>
+</div>
+
+<div id="L6" class="card quest">
+<h2>Level 6: Treatment Vault</h2>
+<p>A child has SMA Type 1. Choose the advanced therapy.</p>
+<button onclick="answer(true,7)">Zolgensma</button>
+<button onclick="answer(false,7)">Levodopa</button>
+<button onclick="answer(false,7)">Diazepam</button>
+<p>Master MLPA, CGH Arrays, EMG, CK tests, gene therapy, CRISPR, exon skipping, ASOs and AAV delivery systems.</p>
+
+<h3>🏆 FINAL BOSS</h3>
+<p>Diagnose patients, select tests, and match therapies to molecular mechanisms.</p>
+<p>If you've completed all levels, Sara escapes through the Neural Exit!</p>
+</div>
+
+<div class="card">
+<h2>Game Expansion Ideas</h2>
+<ul>
+<li>Drag-and-drop neuron builder</li>
+<li>Animated synapse battle</li>
+<li>Inventory of neurotransmitters</li>
+<li>Disease detective cases</li>
+<li>Boss battles with timers</li>
+<li>XP, achievements, badges and save system</li>
+</ul>
+</div>
+
+</div>
+</body>
+</html>
